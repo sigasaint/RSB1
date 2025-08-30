@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RSB1 by Saint Siga</title>
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Reset */
+* {margin:0; padding:0; box-sizing:border-box; font-family: 'Roboto', sans-serif;}
+
+/* Body */
+body {background:#f0f2f5; color:#333; line-height:1.6;}
+
+/* Navbar */
+nav {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:15px 50px; background:#222; color:#fff; position:sticky; top:0; z-index:1000;
+}
+nav .logo {font-size:1.8rem; font-weight:bold;}
+nav ul {display:flex; list-style:none;}
+nav ul li {margin-left:25px;}
+nav ul li a {color:#fff; text-decoration:none; transition:0.3s;}
+nav ul li a:hover {color:#ff4757;}
+
+/* Hero */
+.hero {
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  height:90vh; background:linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('hero-bg.jpg') center/cover no-repeat;
+  color:#fff; text-align:center; padding:0 20px;
+  animation: fadeIn 1s ease-out;
+}
+.hero h1 {font-size:3rem; margin-bottom:20px;}
+.hero p {font-size:1.2rem; margin-bottom:30px;}
+.hero .btn {padding:12px 25px; background:#ff4757; color:#fff; border:none; border-radius:8px; cursor:pointer; font-size:1rem; transition:0.3s;}
+.hero .btn:hover {background:#ff6b81; transform:translateY(-3px);}
+
+/* Sections */
+section {padding:80px 50px; max-width:1200px; margin:0 auto;}
+section h2 {text-align:center; margin-bottom:50px; font-size:2.5rem; color:#222; animation:fadeIn 1s ease-in;}
+.features {display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:30px;}
+.feature-card {background:#fff; padding:25px; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.1); transition:0.3s;}
+.feature-card:hover {transform:translateY(-5px); box-shadow:0 8px 20px rgba(0,0,0,0.15);}
+.feature-card i {font-size:2.5rem; color:#ff4757; margin-bottom:15px;}
+
+/* Footer */
+footer {text-align:center; padding:30px 0; background:#222; color:#fff;}
+
+/* Floating Control Button */
+.control-btn {
+  position:fixed; bottom:30px; right:30px; background:#ff4757; color:#fff;
+  padding:15px 20px; border-radius:50px; box-shadow:0 4px 10px rgba(0,0,0,0.2);
+  font-size:1.2rem; text-decoration:none; z-index:1000; transition:0.3s;
+}
+.control-btn:hover {background:#ff6b81; transform:translateY(-3px);}
+
+/* Animations */
+@keyframes fadeIn {from {opacity:0;} to {opacity:1;}}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo">RSB1</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#docs">Documentation</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <h1>RSB1 – Remote Sensing Bot</h1>
+  <p>Version 1 – Modular 4WD robotic platform for surveying, GIS mapping, and data collection</p>
+  <button class="btn">Learn More</button>
+</section>
+
+<!-- About Section -->
+<section id="about">
+  <h2>About RSB1</h2>
+  <p style="text-align:center; max-width:800px; margin:0 auto;">
+    RSB1 is a 4WD robotic platform controlled via ESP32 with MicroPython. It features multiple control modes and is designed for future integration of sensors and reporting dashboards for terrain, agricultural, and mining surveys.
+  </p>
+</section>
+
+<!-- Features Section -->
+<section id="features">
+  <h2>Features</h2>
+  <div class="features">
+    <div class="feature-card">
+      <i class="fas fa-robot"></i>
+      <h3>4WD Mobility</h3>
+      <p>Stable 4-wheel drive for smooth operation on multiple terrains.</p>
+    </div>
+    <div class="feature-card">
+      <i class="fas fa-wifi"></i>
+      <h3>Remote Control</h3>
+      <p>Multiple control modes: buttons, joystick, sliders, keyboard, and mobile tilt.</p>
+    </div>
+    <div class="feature-card">
+      <i class="fas fa-cogs"></i>
+      <h3>Modular Design</h3>
+      <p>Easily add sensors and modules for future expansions.</p>
+    </div>
+    <div class="feature-card">
+      <i class="fas fa-chart-line"></i>
+      <h3>Data Dashboards</h3>
+      <p>Future builds will include data visualization and GIS-ready dashboards.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Documentation Section -->
+<section id="docs">
+  <h2>Documentation</h2>
+  <p style="text-align:center; max-width:800px; margin:0 auto;">
+    Full documentation includes wiring diagrams, troubleshooting guides, shopping cart, and best practices for RSB1. [Content coming soon]
+  </p>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+  <h2>Contact</h2>
+  <p style="text-align:center; max-width:600px; margin:0 auto;">
+    For inquiries, collaborations, or updates on RSB1 by Saint Siga, reach out via email or social media. [Links/Email placeholders]
+  </p>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2025 Saint Siga. All rights reserved.</p>
+</footer>
+
+<!-- Floating Control Button -->
+<a href="control.html" class="control-btn"><i class="fas fa-gamepad"></i> Control</a>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ESP32 Car Control Station</title>
+<style>
+body {text-align:center; font-family:sans-serif; background:#f2f2f2;}
+h2 {margin-top:15px;}
+#controls {margin:20px;}
+button {
+  margin:5px; padding:15px 25px; font-size:18px;
+  border:none; border-radius:8px; background:#333; color:#fff; cursor:pointer;
+}
+button:hover {background:#555;}
+#sliders {margin-top:20px;}
+input[type=range] {width:200px;}
+</style>
+</head>
+<body>
+<h2>ESP32 Car Control Station</h2>
+
+<!-- On-Screen Buttons -->
+<div id="controls">
+  <div>
+    <button onclick="sendCmd('forward')">⬆ Forward</button>
+  </div>
+  <div>
+    <button onclick="sendCmd('left')">⬅ Left</button>
+    <button onclick="sendCmd('stop')">⏹ Stop</button>
+    <button onclick="sendCmd('right')">➡ Right</button>
+  </div>
+  <div>
+    <button onclick="sendCmd('backward')">⬇ Backward</button>
+  </div>
+</div>
+
+<!-- Sliders -->
+<div id="sliders">
+  <p>Speed: <span id="speedVal">50</span>%</p>
+  <input type="range" min="0" max="100" value="50" id="speedSlider">
+
+  <p>Steering: <span id="steerVal">0</span></p>
+  <input type="range" min="-100" max="100" value="0" id="steerSlider">
+</div>
+
+<p><b>Controls:</b> WASD keys or Arrow keys.  
+<br><b>Mobile:</b> Tilt phone to steer & accelerate.</p>
+
+<script>
+let server = "http://192.168.4.1"; // ESP32 address
+
+function sendCmd(cmd) {
+  fetch(`${server}/cmd?dir=${cmd}&speed=${speedSlider.value}&steer=${steerSlider.value}`);
+}
+
+// Sliders
+let speedSlider = document.getElementById("speedSlider");
+let steerSlider = document.getElementById("steerSlider");
+speedSlider.oninput = () => {document.getElementById("speedVal").innerText = speedSlider.value;};
+steerSlider.oninput = () => {document.getElementById("steerVal").innerText = steerSlider.value;};
+
+// Keyboard Controls (WASD + Arrows)
+document.addEventListener("keydown", e => {
+  if(e.repeat) return;
+  let key = e.key.toLowerCase();
+  if(key==="w" || e.key==="ArrowUp") sendCmd("forward");
+  if(key==="s" || e.key==="ArrowDown") sendCmd("backward");
+  if(key==="a" || e.key==="ArrowLeft") sendCmd("left");
+  if(key==="d" || e.key==="ArrowRight") sendCmd("right");
+  if(key===" ") sendCmd("stop");
+});
+document.addEventListener("keyup", e => { sendCmd("stop"); });
+
+// Tilt Control (Accelerometer on mobile)
+if(window.DeviceOrientationEvent) {
+  window.addEventListener("deviceorientation", e => {
+    let tiltFB = Math.round(e.beta);  // forward/backward tilt (-180 to 180)
+    let tiltLR = Math.round(e.gamma); // left/right tilt (-90 to 90)
+
+    let forward = (tiltFB < 70 && tiltFB > 20);  // tilt forward
+    let backward = (tiltFB < -20);               // tilt backward
+    let left = (tiltLR < -15);                   // tilt left
+    let right = (tiltLR > 15);                   // tilt right
+
+    if(forward) sendCmd("forward");
+    else if(backward) sendCmd("backward");
+    else if(left) sendCmd("left");
+    else if(right) sendCmd("right");
+    else sendCmd("stop");
+  });
+}
+</script>
+</body>
+</html>

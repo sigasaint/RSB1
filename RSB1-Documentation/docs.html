@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentation – RSB1</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Roboto', sans-serif;}
+body {background:#f0f2f5; color:#333; line-height:1.6;}
+nav {display:flex; justify-content:space-between; align-items:center; padding:15px 50px; background:#222; color:#fff;}
+nav .logo {font-size:1.8rem; font-weight:bold;}
+nav ul {display:flex; list-style:none;}
+nav ul li {margin-left:25px;}
+nav ul li a {color:#fff; text-decoration:none; transition:0.3s;}
+nav ul li a:hover {color:#ff4757;}
+section {padding:80px 50px; max-width:1200px; margin:0 auto;}
+section h2 {text-align:center; margin-bottom:50px; font-size:2.5rem; color:#222;}
+.documentation {max-width:1000px; margin:0 auto; background:#fff; padding:25px; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+.documentation a {color:#ff4757; text-decoration:none;}
+.documentation a:hover {text-decoration:underline;}
+footer {text-align:center; padding:30px 0; background:#222; color:#fff;}
+.control-btn {position:fixed; bottom:30px; right:30px; background:#ff4757; color:#fff; padding:15px 20px; border-radius:50px; box-shadow:0 4px 10px rgba(0,0,0,0.2); font-size:1.2rem; text-decoration:none; z-index:1000; transition:0.3s;}
+.control-btn:hover {background:#ff6b81; transform:translateY(-3px);}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo">RSB1</div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="docs.html">Documentation</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Documentation Section -->
+<section>
+  <div class="documentation">
+    <h3>Troubleshooting</h3>
+    <ul>
+      <li><b>ESP32 not detected:</b> Install drivers (CP210x / CH340) depending on your board.</li>
+      <li><b>Motors not spinning:</b> Check ENA/ENB jumper or connection to ESP32 PWM pins.</li>
+      <li><b>Weak motor response:</b> Ensure battery voltage is sufficient and GND is shared between ESP32 and L298N.</li>
+      <li><b>Web server inaccessible:</b> Connect to Wi-Fi AP <i>Car-ESP32</i> at 192.168.4.1.</li>
+      <li><b>ESP32 reset:</b> Press <i>EN/RESET</i> button for soft reset or use BOOT + RESET for flash mode.</li>
+    </ul>
+
+    <h3>Shopping Cart / Tools</h3>
+    <ul>
+      <li>ESP32 NodeMCU</li>
+      <li>L298N Motor Driver</li>
+      <li>4WD Chassis with DC motors</li>
+      <li>3x 3.7V Li-ion battery pack</li>
+      <li>Battery charger (3.7V)</li>
+      <li>Jumper wires (male/female)</li>
+      <li>Screwdrivers (Phillips & Flathead)</li>
+      <li>Allen keys</li>
+      <li>Multimeter</li>
+      <li>Optional: soldering kit, capacitors (1000µF)</li>
+    </ul>
+
+    <h3>Wiring & Diagrams</h3>
+    <p>Below is the basic wiring schematic for RSB1 (placeholder for diagram image):</p>
+    <p><i>[Insert wiring diagram image here]</i></p>
+    <ul>
+      <li>Battery + → L298N VCC</li>
+      <li>Battery - → L298N GND & ESP32 GND</li>
+      <li>Motors connected to L298N OUT1-OUT4</li>
+      <li>ESP32 GPIO → L298N IN1-IN4 for direction</li>
+      <li>ESP32 PWM pins → L298N ENA/ENB for speed control</li>
+      <li>5V-EN jumper: leave on for always enabled or remove to use PWM control</li>
+    </ul>
+
+    <h3>Best Practices</h3>
+    <ul>
+      <li>Always connect ESP32 GND with L298N GND.</li>
+      <li>Use separate battery for motors; USB cannot supply enough current.</li>
+      <li>Secure chassis and wiring with screws and cable ties.</li>
+      <li>Test components individually before running full system.</li>
+      <li>Keep firmware scripts backed up.</li>
+      <li>Use capacitors across motor supply to prevent voltage dips.</li>
+    </ul>
+
+    <h3>Additional Resources</h3>
+    <ul>
+      <li><a href="https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers" target="_blank">CP210x Drivers</a></li>
+      <li><a href="http://www.wch.cn/downloads/CH341SER_EXE.html" target="_blank">CH340 Drivers</a></li>
+      <li><a href="https://micropython.org/download/esp32/" target="_blank">MicroPython ESP32 Firmware</a></li>
+      <li><a href="https://docs.micropython.org/en/latest/esp32/quickref.html" target="_blank">MicroPython ESP32 Quick Reference</a></li>
+    </ul>
+
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 Saint Siga. All rights reserved.</p>
+</footer>
+
+<!-- Floating Control Button -->
+<a href="control.html" class="control-btn"><i class="fas fa-gamepad"></i> Control</a>
+
+</body>
+</html>
